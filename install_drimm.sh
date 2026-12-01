@@ -5,7 +5,8 @@
 # Usage: ./install_drimm.sh [DRIMM source directory | git URL]
 # Default: the repository of DRIMM on GitHub, tag v2.7
 # Requirements: git, a C++ and a Fortran 77 compiler, the GSL library (Debian/Ubuntu:
-# apt install git g++ gfortran make libgsl-dev).
+# apt install git g++ gfortran make libgsl-dev). Other systems: see INSTALL.md;
+# on FreeBSD, use GNU make: MAKE=gmake ./install_drimm.sh
 set -e
 SRC=${1:-https://github.com/nicolasv-dev/drimmC.git}
 TAG=${DRIMM_TAG:-v2.7}
@@ -23,9 +24,10 @@ else
   git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$TAG" "$SRC" "$WORK/drimm"
 fi
 cd "$WORK/drimm"
-[ -f Makefile ] && make --quiet distclean > /dev/null 2>&1 || true
+[ -f Makefile ] && ${MAKE:-make} --quiet distclean > /dev/null 2>&1 || true
 ./configure --quiet
-make --quiet -j"$(nproc 2>/dev/null || echo 2)" > /dev/null 2>&1 || { echo "Build of DRIMM failed" >&2; exit 1; }
+${MAKE:-make} --quiet -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)" > "$WORK/build.log" 2>&1 || {
+  tail -n 30 "$WORK/build.log" >&2; echo "Build of DRIMM failed (last lines above)" >&2; exit 1; }
 mkdir -p "$DEST"
 for p in DRIMM PVALUEdmm PROBAword PROBAlength; do
   cp "src/$p" "$DEST/$p"

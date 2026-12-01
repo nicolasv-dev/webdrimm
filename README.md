@@ -24,6 +24,9 @@ on the web can be reproduced, or scaled up, with DRIMM on a computer.
 
 ## Installation
 
+The complete instructions for a server (Linux, macOS, BSD, Windows with Docker or WSL;
+Apache or nginx; SELinux) are in [`INSTALL.md`](INSTALL.md). In short:
+
 Requirements: a web server with PHP ≥ 7.4 (Apache, or the PHP built-in server for a local
 use), and the requirements of DRIMM (git, C++ and Fortran 77 compilers, the GSL library).
 On Debian/Ubuntu: `apt install php-cli git g++ gfortran make libgsl-dev`.
@@ -70,7 +73,7 @@ invalid job identifiers). The tests are run by the continuous integration.
 | `www/lib.php`, `www/config.php` | checks of the forms, jobs, configuration |
 | `www/help.php`, `www/download.php` | documentation |
 | `www/files/` | alphabets and example data (phage lambda genome, a model file) |
-| `install_drimm.sh`, `Dockerfile` | installation |
+| `INSTALL.md`, `install_drimm.sh`, `Dockerfile` | installation |
 | `tests/` | end-to-end tests |
 | `papers/joss/` | paper for the Journal of Open Source Software |
 

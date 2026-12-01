@@ -224,6 +224,17 @@ function job_output_files($id) {
     return $files;
 }
 
+/* Command limiting the running time: timeout (Linux, FreeBSD), gtimeout (macOS with the
+   GNU coreutils), or '' if neither exists (the jobs are then not limited). */
+function timeout_command() {
+    foreach (array('timeout', 'gtimeout') as $c) {
+        $out = array();
+        exec('command -v ' . $c . ' 2>/dev/null', $out, $status);
+        if ($status === 0 && $out) return $c;
+    }
+    return '';
+}
+
 /* Command line (array of arguments) -> shell string with every argument quoted. */
 function shell_line($argv) {
     return implode(' ', array_map('escapeshellarg', $argv));
@@ -249,7 +260,8 @@ function launch_job($id, $commands) {
     $readable = '';
     foreach ($commands as $argv) {
         $line = shell_line($argv);
-        if (WEBDRIMM_TIMEOUT > 0) $line = 'timeout ' . WEBDRIMM_TIMEOUT . ' ' . $line;
+        $limit = timeout_command();
+        if (WEBDRIMM_TIMEOUT > 0 && $limit !== '') $line = $limit . ' ' . WEBDRIMM_TIMEOUT . ' ' . $line;
         $script .= "$line >> stdout.txt 2>> stderr.txt; echo $? >> .status\n";
         $readable .= display_line($argv) . "\n";
     }
