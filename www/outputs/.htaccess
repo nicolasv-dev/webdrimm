@@ -1,0 +1,13 @@
+# Results of the jobs: served as plain text, never executed.
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .phar .cgi .pl .py .sh
+ForceType text/plain
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

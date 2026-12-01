@@ -1,6 +1,6 @@
 # rna
-a A : t T 
-g G : c C
+a A : u U
 c C : g G
+g G : c C
 u U : a A
 ? n N

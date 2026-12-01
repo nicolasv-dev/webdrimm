@@ -1,0 +1,113 @@
+#!/bin/sh
+# Tests of WebDRIMM: syntax of the PHP files, then end-to-end runs through the PHP
+# built-in web server (estimation, characteristics, p-value, word and k-mer
+# probabilities, and rejection of malformed requests).
+#
+# Requirements: php-cli, curl, and DRIMM 2.7 installed in bin/ (./install_drimm.sh).
+# Usage: tests/run_tests.sh
+set -u
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+WWW=$ROOT/www
+FILES=$WWW/files
+export WEBDRIMM_BIN=${WEBDRIMM_BIN:-$ROOT/bin}
+export WEBDRIMM_OUTPUTS=$(mktemp -d)
+PORT=${PORT:-8765}
+URL=http://127.0.0.1:$PORT
+TMP=$(mktemp -d)
+fails=0
+n=0
+
+ok()   { n=$((n + 1)); echo "ok $n - $1"; }
+nok()  { n=$((n + 1)); fails=$((fails + 1)); echo "not ok $n - $1"; }
+check() { if [ "$1" -eq 0 ]; then ok "$2"; else nok "$2"; fi; }
+
+# 1. Syntax.
+for f in "$WWW"/*.php; do
+  php -l "$f" > /dev/null 2>&1
+  check $? "php -l $(basename "$f")"
+done
+
+# 2. Web server (the jobs of the tests go to a temporary directory).
+php -S 127.0.0.1:$PORT -t "$WWW" > "$TMP/server.log" 2>&1 &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null; rm -rf "$TMP" "$WEBDRIMM_OUTPUTS"' EXIT
+sleep 1
+
+# Posts a form; prints the final page once the job is finished.
+submit() {
+  page=$1; shift
+  loc=$(curl -s -o "$TMP/post.html" -w '%{redirect_url}' "$@" "$URL/$page")
+  if [ -z "$loc" ]; then cat "$TMP/post.html"; return; fi
+  i=0
+  while [ $i -lt 120 ]; do
+    curl -s "$loc" > "$TMP/res.html"
+    grep -q 'Running' "$TMP/res.html" || break
+    sleep 1; i=$((i + 1))
+  done
+  cat "$TMP/res.html"
+}
+
+has() { grep -q -- "$1" "$TMP/out.html"; check $? "$2"; }
+
+for p in model.php analysis.php help.php download.php; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p")
+  [ "$code" = 200 ]; check $? "GET $p"
+done
+curl -s "$URL/help.php" | grep -q 'DRIMM v2.7'; check $? "help shows DRIMM v2.7"
+
+# Linear DMM of order 1 on lambda, as in the JOSS paper of DRIMM.
+submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \
+  -F L=1 -F AIC=1 -F BIC=1 -F law=1 -F R=1 -F R_ws=2 -F R_in=0 -F R_out=100 \
+  -F simu=1 -F nbsimu=1 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'L =-66482.5902' 'Poly: log-likelihood of lambda'
+has 'AIC =133013.1804' 'Poly: AIC of lambda'
+has 'drimm.config_0.out' 'Poly: model file'
+has 'drimm.simulation_0.out' 'Poly: simulation'
+has 'drimm.trace_R_0_2_0_100.out' 'Poly: reliability'
+has 'DRIMM -Poly -s files/sequences.fa -deg 1 -order 1' 'Poly: command shown'
+
+for m in PolyM Softmax; do
+  submit run_model.php -F alphabet=DNA -F method=$m -F model_type=s -F order=1 -F degree=2 \
+    -F L=1 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+  has 'drimm.config_0.out' "$m: model file"
+done
+submit run_model.php -F alphabet=DNA -F method=SpM -F model_type=s -F order=1 -F degree=3 \
+  -F segments=2 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'drimm.config_0.out' 'SpM: model file'
+submit run_model.php -F alphabet=DNA -F method=SpH -F model_type=s -F order=1 \
+  -F segments=2 -F nar=2 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'drimm.config_0.out' 'SpH: model file'
+
+# A given model file (Use 2).
+submit run_model.php -F alphabet=DNA -F law=1 -F "config_file=@$FILES/lambda_poly1.config.out" > "$TMP/out.html"
+has 'drimm.config.out' 'model file: reloaded'
+
+# Analysis: p-value of gaattc in lambda, word and k-mer probabilities.
+submit run_analysis.php -F alphabet=DNA -F "config_file=@$FILES/lambda_poly1.config.out" \
+  -F pvalue=1 -F word=gaattc -F occurrences=5 -F wp=1 -F word2=gaattc -F in=0 -F out=10 \
+  -F kmer=1 -F length=3 -F in2=0 -F out2=10 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has '0.00124082' 'p-value of gaattc'
+has 'gaattc.out' 'word probabilities'
+has 'kmer.probalength_3.out' 'k-mer probabilities'
+
+# Malformed requests are rejected before anything is run.
+submit run_analysis.php -F alphabet=DNA -F "config_file=@$FILES/lambda_poly1.config.out" \
+  -F pvalue=1 --form-string 'word=a;touch /tmp/webdrimm_pwned' -F occurrences=5 > "$TMP/out.html"
+has 'must be made of 1 to 30 letters' 'shell characters in a word are rejected'
+submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s --form-string 'order=1 -L' -F degree=1 \
+  -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'Order must be' 'non-integer order is rejected'
+submit run_model.php -F alphabet=DNA --form-string 'method=Poly -simu 9' -F model_type=s -F order=1 -F degree=1 \
+  -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'Unknown drift' 'unknown option is rejected'
+submit run_model.php -F alphabet=DNA -F "config_file=@$FILES/sequences.fa" > "$TMP/out.html"
+has 'numbers only' 'a sequence given as model file is rejected'
+submit run_model.php -F alphabet=DNA -F method=SpM -F model_type=s -F order=1 -F degree=1 -F segments=2 \
+  -F size=100 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'cannot be given with spline' 'model size with splines is rejected'
+curl -s "$URL/results.php?id=../../etc" > "$TMP/out.html"
+has 'Unknown job' 'job identifiers are checked'
+[ ! -e /tmp/webdrimm_pwned ]; check $? 'no command injection'
+
+echo "$n tests, $fails failures"
+[ $fails -eq 0 ]

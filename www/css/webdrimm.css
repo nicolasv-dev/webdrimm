@@ -1,0 +1,14 @@
+/* Additions of WebDRIMM 2 to the original style sheets. */
+fieldset.box { border: 1px solid #ff0000; border-radius: 3px; margin-bottom: 1em; }
+fieldset.box > legend { color: white; background-color: #ff0000; font-weight: bold; padding: 0 0.4em; }
+.hidden { display: none; }
+table.choice { margin: auto; }
+table.choice td.framed { padding: 10px; border: 1px solid black; border-radius: 3px; }
+table.choice td.top { vertical-align: top; }
+table.choice td.or { padding: 30px; }
+img.help { padding: 0; border: none; vertical-align: middle; }
+.center { text-align: center; }
+pre.cmd, pre.out { background: #f4f4f4; border: 1px solid #ccc; padding: 0.5em; overflow-x: auto; max-height: 30em; }
+.error { color: #b00000; }
+table.results { border-collapse: collapse; }
+table.results th, table.results td { border: 1px solid #999; padding: 0.2em 0.6em; text-align: right; }

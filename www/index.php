@@ -1,4 +1,2 @@
 <?php
-header('Location:model.php');
-?>
-
+header('Location: model.php');

@@ -1,232 +1,136 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<?php
+require_once __DIR__ . '/lib.php';
+page_header('WebDRIMM - Help', 'help');
+?>
+<h1>WebDRIMM help</h1>
 
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
-    <link rel="stylesheet"  type="text/css" href="./Template/css/style.css" />
-    <link rel="stylesheet" type="text/css" href="./Template/css/style_blue.css" />
-    <title>WebDRIMM help</title>
-  </head>      
-  <body>
-    
-    <div id="page"> <!-- beginning of page -->
-      
-      <div id="page-bis"> <!-- beginning of page-bis -->
-	
-	<div id="content"> <!-- beginning of content -->
-	  
-	  <ul id='log_frame'><li/></ul>
-	  <div id="header">
-	    <span id='logo'>
-	      <a href="index.php">D<span class="logo_color">R</span>IM<span class="logo_color">M</span></a>
-	    </span>
-	  </div> 
-          <?php include("menu.php"); ?>	  
-	  <br /><br />
-          <br /><br />
-	  
-	  
-	  <div style="text-align:justify;padding-left:10%;padding-right:10%"> <!-- beginning of text-align -->
-	    
-	    <h1>Help for using interface DRIMM</h1>
-	   
-	    DRIMM is a software dedicated to the estimation of Drifting Markov Models (see 1. and 2.). Drifting Markov models are Markov models where the transition matrix is different in each position of the sequence.
-	    <ol>
-	      <li>  Vergne, N. Drifting Markov Models with Polynomial Drift and Applications to DNA Sequences. Statistical Applications in Genetics Molecular Biology 2008, vol 7, issue 1. </li>
-	      <li>  Vergne, N. Chaînes de Markov régulées pour l'analyse de séquences biologiques. PhD thesis, Université d'Evry val d'Essonne, 2008. </li>
-	      <li>  Barbu, V. S. and Vergne, N. Reliability and survival analysis for drifting Markov models : modeling and estimation, submitted, 2018. </li>
-	    </ol>
-	    
-	    DRIMM is also a command line software available <a href="download.php">here </a>.
-	    <p> </p>
-	     
-	    <h3>Help for the "Model" page</h3>
-	   
-	    <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000"><b>Model</b></legend>
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">Model construction</legend>  
-		
-		An alphabet file have to be choosed (DNA, RNA or protein alphabet are only examples, any other alphabet file can be used). Use a initial file containing same size tokens (the letters of the alphabet)<br />
-		<ul>
-		  <li>on a same line, all the synonymous tokens (beware lower and upper case)<br />
-		  </li>
-		  <li>(if necessary) on a line beginning with a "?", single characters or tokens (same size than others) to declare a class of invalid tokens. NB: a default class contains all the tokens not declared (neither belonging to alphabet nor to known invalids)<br />
-		  </li>
-		  <li>(if necessary) their associated label (formally the common name) after a "-&gt;"
-		  </li>
-		  <li>(if necessary) their complementary after a ":" <br />
-		    Beware the spaces between each tokens !<br />
-		  </li>
-		</ul>	
-		
-		This <a href="files/DNA.alpha">file</a> is an example of a alphabet file :
-		<fieldset style="width:120px;font-family: Monospace; font-size: 10px; text-align: left;">
-		  # dna <br />
-		  a A : t T  <br />
-		  g G : c C <br />
-		  c C : g G <br />
-		  t T : a A <br />
-		  ? n N <br />
-		</fieldset>
-		
-		Then, there is two ways to construct the model :
-		<ol>    
-		  <li>Input parameters : 
-		    <ul>
-		      <li> Choice of the estimation method (see 2. for details on methods)  : 
-			<ul class="square">
-			  <li> Poly for polynomial drift (models with Pi matrices) </li> 
-			  <li> PolyM for polynomial drift (models with M matrices) </li>
-			  <li> Spm for drift by polynomial splines </li>
-			</ul>
-		      </li>
-		      <li> Input a sequence file : format fasta or multi-fasta is required. This <a href="files/sequences.fa">file</a> is an example of a sequence file :
-			<fieldset style="width:360px;font-family: Monospace; font-size: 10px; text-align: left;">
-			    >sequence 1 <br />
-			    gggcggcgacctcgcgggttttcgctatttatgaaaattttccggtttaaggcgtttccgttcttcttcgtc<br />
-			    ataacttaatgtttttatttaaaataccctctgaaaagaaaggaaacgacaggtgctgaaagcgaggctttt<br />
-			    tggcctctgtcgtttccttt<br />
-			    >sequence 2 <br />
-			    cgaacagtcaggttaacaggctgcggcattttgtccgcgccgggcttcgctcactgttcaggccggagccac<br />
-			    agaccgccgttgaatgggcggatgctaattactatctcccgaaagaatccgcataccaggaagggcgctggg<br />
-			    aaacactgccctttcagcgg<br />
-			</fieldset>
-		      </li>
-		      <li> Estimation on multi-fasta file : 
-			<ul>
-			  <li> "One model per sequence" computes one drifting Markov model by sequence</li>
-			  <li> "A mean of all the models" computes a mean model on all the sequences (same size for all the sequences are required)</li>
-			  <li> "A model on all the sequences" computes a model thanks to the counts on all the sequences (sequences have to be ordered by size)</li>
-			</ul>
-		      </li>
-		      <li> Input the Markov order of the model and the drift degree </li>
-		      <li> If SpM is choosed, input the number of segments for spline estimation</li>
-		    </ul>
-		  </li>
-		  
-		  <li>Input a model file.<br/>
-		      This <a href="files/model.txt">file</a> is an example of a model file :
-		  <fieldset style="width:360px;font-family: Monospace; font-size: 10px; text-align: left;">
-		      0 // Estimation method use : 0 for polynomial model (with Pi matrices), 4 for polynomial model (with M matrices), 3 for polynomial splines.<br />
-		      4 // Alphabet size (here, 4 for DNA alphabet).<br />
-		      48502 // sequence size.<br />
-		      1 // order of the Markov model. <br />
-		      1 // polynom degree. <br />
-		      <br />
-		      0 // Parameters matrix at position 0x100% of the sequence.<br />
-		      0.298791 0.238489 0.229768 0.232952 <br />
-		      0.267692 0.261309 0.316911 0.154087 <br />
-		      0.22357 0.291559 0.270963 0.213908 <br />
-		      0.127634 0.406959 0.222956 0.242451 <br />
-		      <br />
-		      1 // Parameters matrix at position 1x100% of the sequence. <br />
-		      0.314214 0.237198 0.214705 0.233883  <br />
-		      0.292569 0.234896 0.259463 0.213073  <br />
-		      0.293235 0.332625 0.189778 0.184361  <br />
-		      0.200953 0.367587 0.194744 0.236716  <br />
-		  </fieldset>
-                  </li>
-		  
-		</ol>
-		Finally, a basename for all the output files and an e-mail for sending results are required.
-	      </fieldset><br/>
-	      
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">Model characteristics</legend>
-		<ul>
-		  <li> Log-Likelihood, AIC or BIC of a sequence under the constructed model can be computed. By default, sequence file (if it exists) used for estimation is choosed.</li>
-		  <li> Stationary law or distributions of each letter of the alphabet can be computed on the whole sequence or between two positions in the sequence. </li>
-		  <li> Probabilities matrices on each position in the sequence can be computed.</li>
-		  <li> Reliability, availability, maintainability, BMP-failure rate and RG-failure rate from one position (time) to another with a fixed number of working states (see (Barbu and Vergne, 2018)).
-		</ul>				
-	      </fieldset><br/>
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">Simulation</legend>
-		There is the possibility to simulate a sequence under the constructed model.
-	      </fieldset><br/>
-	    </fieldset><br/>
-	    
-	     <h3>Help for the "Analysis" page</h3>
-	   
-	    <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000"><b>Analysis</b></legend>
-	      Aide sur la page Analysis.
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">Model</legend>
-		<ul>
-		  <li>A model file have to be choosed.<br />
-		  This <a href="files/model.txt">file</a> is an example of a model file :
-		  <fieldset style="width:360px;font-family: Monospace; font-size: 10px; text-align: left;">
-		      0 // Estimation method use : 0 for polynomial model (with Pi matrices), 4 for polynomial model (with M matrices), 3 for polynomial splines.<br />
-		      4 // Alphabet size (here, 4 for DNA alphabet).<br />
-		      48502 // sequence size.<br />
-		      1 // order of the Markov model. <br />
-		      1 // polynom degree. <br />
-		      <br />
-		      0 // Parameters matrix at position 0x100% of the sequence.<br />
-		      0.298791 0.238489 0.229768 0.232952 <br />
-		      0.267692 0.261309 0.316911 0.154087 <br />
-		      0.22357 0.291559 0.270963 0.213908 <br />
-		      0.127634 0.406959 0.222956 0.242451 <br />
-		      <br />
-		      1 // Parameters matrix at position 1x100% of the sequence. <br />
-		      0.314214 0.237198 0.214705 0.233883  <br />
-		      0.292569 0.234896 0.259463 0.213073  <br />
-		      0.293235 0.332625 0.189778 0.184361  <br />
-		      0.200953 0.367587 0.194744 0.236716  <br />
-		  </fieldset>		  
-		</li>
-		<li> An alphabet file have to be choosed (DNA, RNA or protein alphabet are only examples, any other alphabet file can be used). Use a initial file containing same size tokens (the letters of the alphabet)<br />
-		<ul>
-		  <li>on a same line, all the synonymous tokens (beware lower and upper case)<br />
-		  </li>
-		  <li>(if necessary) on a line beginning with a "?", single characters or tokens (same size than others) to declare a class of invalid tokens. NB: a default class contains all the tokens not declared (neither belonging to alphabet nor to known invalids)<br />
-		  </li>
-		  <li>(if necessary) their associated label (formally the common name) after a "-&gt;"
-		  </li>
-		  <li>(if necessary) their complementary after a ":" <br />
-		    Beware the spaces between each tokens !<br />
-		  </li>
-		</ul>	
-	
-		This <a href="files/DNA.alpha">file</a> is an example of a alphabet file :
-		  <fieldset style="width:120px;font-family: Monospace; font-size: 10px; text-align: left;">
-		      # dna <br />
-		      a A : t T  <br />
-		      g G : c C <br />
-		      c C : g G <br />
-		      t T : a A <br />
-		      ? n N <br />
-		  </fieldset>		  
-		  </li>
-		<li> Finally, a basename for all the output files and an e-mail for sending results are required. </li>
-	     	</ul>
-	
-		One or more of the above applications can be choosed.
-	      </fieldset><br/>
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">1- P-value</legend>
-		A word and a number of occurrences <em> Nobs </em>  have to be given. The program computes the p-value for this word :
-		<ul>
-		  <li> If <em> Nobs </em>  is greater than the number expected by the model, then the probability, according to the given drifting Markov model,that the number of occurrences is greater than <em> Nobs </em> is computed. </li>
-		  <li> If <em> Nobs </em>  is lesser than the number expected by the model, then the probability, according to the given drifting Markov model, that the number of occurrences is lesser than <em> Nobs </em> is computed.</li>
-		  </ul>
-	      </fieldset><br/>
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">2- Word probabilities</legend>
-		A word, a start position and a end position have to be given. The program computes the probabilities, according to the given drifting Markov model, of appearance of the given word at each of the given positions.
-	      </fieldset><br/>
-	      <fieldset class="allvar" style="border-color:#ff0000;border-radius:3px"><legend style="color:white;background-color:#ff0000">3- K-mer probabilities</legend>
-		A word size, a sequence file, a start position and a end position have to be given. The program computes the probabilities,  according to the given drifting Markov model, of appearance of the words, of a given size, which occur at each one of the given positions in the given sequence.
-	      </fieldset><br/>
-	    </fieldset>
-	   
-	    <h3>Help on an output file from DRIMM</h3>
-	    
-	    Output files are what will be used to generate graphs and analyze word frequency. More precisely, the file summarizes a few parameters and displays the transition matrices resulting from calculations on the sequence. These matrices represent the Markov model that would have given the sequence with the given parameters.<br />
-	    Output files are generated by DRIMM, which can be accessed by the <a href="model.php">Estimate model</a> button, and are used by further software, which can be accessed by the <a href="analysis.php">Analyze model</a> button.<br />
-	    
-	    <br />
-	  
-	  </div> <!-- end of text-align -->
-	  
-	</div> <!-- end of content -->
-	<?php include("footer.php"); ?>
-      </div> <!-- end of page-bis -->
-      
-    </div> <!-- end of page -->
-  </body>
-</html>
+<p>WebDRIMM is a web interface for DRIMM, a software dedicated to <b>drifting Markov models</b>
+(DMM) [1, 2]. A DMM is a Markov chain of order <i>k</i> whose transition matrix changes
+(drifts) along the sequence: at position <i>t</i> of a sequence of length <i>n</i>, the
+transition matrix is &Pi;<sub>t/n</sub>, for instance
+&Pi;<sub>t/n</sub> = (1 &minus; t/n) &Pi;<sub>0</sub> + (t/n) &Pi;<sub>1</sub> for a linear drift.
+More generally, &Pi;<sub>t/n</sub> is a polynomial or a spline function of t/n.</p>
+
+<p>The interface has two working pages: <a href="#model">Model</a> estimates a DMM and
+computes its characteristics; <a href="#analysis">Analysis</a> computes word statistics
+under a DMM. Each job runs on the server; its page shows the command lines that were run,
+so that they can be run again with DRIMM installed on a computer (see
+<a href="download.php">Download</a>).</p>
+
+<h2 id="alphabet">Alphabet</h2>
+<p>DNA, RNA and protein alphabets are provided; any other alphabet can be given in a file
+with one letter per line, followed by its synonyms (beware of lower and upper case), and
+possibly by ": " and its complement. A line starting with "?" lists the tokens that are
+not valid (for instance n for DNA). Separate the tokens with spaces. The DNA alphabet is:</p>
+<pre class="out"><?php echo h(file_get_contents(__DIR__ . '/files/DNA.alpha')); ?></pre>
+<p>The order of the letters in this file is the order of the states in the outputs (and in
+the reliability measures).</p>
+
+<h2 id="model">The Model page</h2>
+<h3>Model construction</h3>
+<p>Either a model is estimated from sequences, or a model file written by DRIMM is given.</p>
+<ul>
+<li><b>Drift</b> (option of DRIMM):
+  <ul>
+  <li><b>Poly</b> (<code>-Poly</code>): polynomial drift of degree <i>d</i>, written with
+      stochastic matrices &Pi;<sub>i/d</sub>, least squares estimation;</li>
+  <li><b>PolyM</b> (<code>-PolyM</code>): the same polynomial drift, with matrices that are
+      not necessarily stochastic;</li>
+  <li><b>Softmax</b> (<code>-Softmax</code>, new in DRIMM 2.7): polynomial of degree <i>d</i>
+      on the logit scale, maximum likelihood estimation; all the transition matrices are
+      stochastic, so high degrees can be used;</li>
+  <li><b>SpM</b> (<code>-SpM</code>): polynomial splines of degree <i>d</i> on <i>N</i> segments;</li>
+  <li><b>SpH</b> and <b>Spl</b> (<code>-SpH</code>, <code>-Spl</code>): C<sup>1</sup> cubic
+      splines on <i>N</i> segments, estimated by <i>N<sub>ar</sub></i> allers-retours
+      (block Gauss&ndash;Seidel iterations).</li>
+  </ul>
+  The least squares estimators may give negative probabilities: they are set to 0 and the
+  rows are normalized.</li>
+<li><b>Sequence file</b>: FASTA or multi-FASTA format.
+<pre class="out"><?php echo h(file_get_contents(__DIR__ . '/files/sequences.fa')); ?></pre>
+  With several sequences, DRIMM computes one model per sequence, the mean of the models of
+  the sequences (sequences of the same length), or one model for all the sequences (counts
+  over all the sequences).</li>
+<li><b>Order</b> <i>k</i> of the Markov chain and <b>degree</b> <i>d</i> of the drift.</li>
+<li><b>Model size</b> (optional, not for splines): length <i>n</i> of the drift, when the
+  sequence is only a part of a longer trajectory [3].</li>
+<li><b>Log-likelihood, AIC, BIC</b> of the estimation sequences, to choose the order, the
+  degree or the kind of drift.</li>
+<li><b>Model file</b>: a file <code>*.config*.out</code> written by a previous run, see the
+  <a href="#modelfile">format</a> below.</li>
+</ul>
+
+<h3>Model characteristics</h3>
+<ul>
+<li>Log-likelihood, AIC or BIC of other sequences under the model.</li>
+<li>Stationary laws and marginal distributions of the letters along the whole sequence or
+  between two positions; transition matrices at each position.</li>
+<li>Reliability, availability, maintainability, BMP-failure rate and RG-failure rate between
+  two positions [3]: the first <i>s</i><sub>1</sub> letters of the alphabet are the working
+  states, the others the failure states.</li>
+</ul>
+
+<h3>Simulation</h3>
+<p>Sequences are simulated under the estimated (or given) model.</p>
+
+<h2 id="analysis">The Analysis page</h2>
+<p>A model file and its alphabet are given; one or several analyses are run.</p>
+<ol>
+<li><b>P-value</b> (program <code>PVALUEdmm</code>): exact p-value of the observed number
+  N<sub>obs</sub> of occurrences of a word: P(N &ge; N<sub>obs</sub>) if the word is
+  over-represented (N<sub>obs</sub> &ge; E(N)), P(N &le; N<sub>obs</sub>) otherwise. The
+  word is recognized by an automaton and the distribution of its count under the DMM is
+  computed exactly. The order of the model must be at least 1 and the word must be longer
+  than the order.</li>
+<li><b>Word probabilities</b> (<code>PROBAword</code>): probability of occurrence of the word
+  at each position between the two given positions.</li>
+<li><b>K-mer probabilities</b> (<code>PROBAlength</code>): at each position of the given
+  sequence, probability of the word of length <i>k</i> that occurs at this position.</li>
+</ol>
+
+<h2 id="modelfile">Model files</h2>
+<p>Each estimation writes a configuration file <code>drimm.config_&lt;num&gt;.out</code>
+(<code>config_sm</code> or <code>config_ss</code> for several sequences). It contains the kind
+of drift (0: Poly, 4: PolyM, 5: Softmax, 1: SpM, 2: SpH, 3: Spl), the size of the alphabet,
+the size of the model, the order, the degree, then the parameter matrices. Only numbers are
+allowed. Example (<a href="files/lambda_poly1.config.out">lambda_poly1.config.out</a>, linear
+DMM of order 1 of the phage lambda genome):</p>
+<pre class="out"><?php echo h(file_get_contents(__DIR__ . '/files/lambda_poly1.config.out')); ?></pre>
+
+<h2 id="examples">Example data</h2>
+<ul>
+<li><a href="files/lambda.fa">lambda.fa</a>: genome of the bacteriophage lambda (48,502 bp);</li>
+<li><a href="files/sequences.fa">sequences.fa</a>: two short sequences;</li>
+<li><a href="files/lambda_poly1.config.out">lambda_poly1.config.out</a>: a model file.</li>
+</ul>
+<p>For instance, estimate a model of order 1 and degree 1 on lambda.fa, then compute on the
+Analysis page the p-value of the 5 occurrences of the EcoRI site <code>gaattc</code>: about
+16.1 occurrences are expected and P(N &le; 5) = 0.0012.</p>
+
+<h2 id="programs">Command-line help of the programs</h2>
+<?php
+foreach (array('DRIMM', 'PVALUEdmm', 'PROBAword', 'PROBAlength') as $p) {
+    $path = WEBDRIMM_BIN . "/$p";
+    echo "<h3>$p</h3>\n";
+    if (is_executable($path)) {
+        $lines = array();
+        exec(escapeshellarg($path) . ' -h 2>&1', $lines);
+        echo "<pre class=\"out\">" . h(implode("\n", $lines)) . "</pre>\n";
+    } else {
+        echo "<p>Not installed on this server.</p>\n";
+    }
+}
+?>
+
+<h2>References</h2>
+<ol>
+<li>N. Vergne (2008). Drifting Markov models with polynomial drift and applications to DNA
+  sequences. <i>Statistical Applications in Genetics and Molecular Biology</i>, 7(1).
+  <a href="https://doi.org/10.2202/1544-6115.1326">doi:10.2202/1544-6115.1326</a></li>
+<li>N. Vergne (2008). <i>Cha&icirc;nes de Markov r&eacute;gul&eacute;es pour l'analyse de
+  s&eacute;quences biologiques</i>. PhD thesis, Universit&eacute; d'&Eacute;vry Val d'Essonne.</li>
+<li>V. S. Barbu, N. Vergne (2019). Reliability and survival analysis for drifting Markov
+  models: modeling and estimation. <i>Methodology and Computing in Applied Probability</i>,
+  21, 1407&ndash;1429. <a href="https://doi.org/10.1007/s11009-018-9682-8">doi:10.1007/s11009-018-9682-8</a></li>
+</ol>
+<?php page_footer(); ?>

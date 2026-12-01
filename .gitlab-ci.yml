@@ -1,0 +1,12 @@
+# Builds DRIMM 2.7 and runs the end-to-end tests of WebDRIMM.
+test:
+  image: ubuntu:22.04
+  variables:
+    DEBIAN_FRONTEND: noninteractive
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq php-cli curl git g++ gfortran make libgsl-dev > /dev/null
+  script:
+    # the job token gives access to drimmc while it is private
+    - ./install_drimm.sh "https://gitlab-ci-token:${CI_JOB_TOKEN}@plmlab.math.cnrs.fr/lmrs/statistique/drimmc.git"
+    - tests/run_tests.sh

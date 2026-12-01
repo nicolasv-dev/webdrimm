@@ -1,0 +1,5 @@
+/bin/
+/www/outputs/*
+!/www/outputs/.htaccess
+papers/joss/paper.tex
+papers/joss/paper.log
