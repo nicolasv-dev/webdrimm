@@ -3,8 +3,7 @@
 # and copies them into the directory bin/ of WebDRIMM (or into $WEBDRIMM_BIN).
 #
 # Usage: ./install_drimm.sh [DRIMM source directory | git URL]
-# Default: the public mirror of DRIMM on GitHub, tag v2.7 (reference repository:
-# https://plmlab.math.cnrs.fr/lmrs/statistique/drimmc).
+# Default: the repository of DRIMM on GitHub, tag v2.7
 # Requirements: git, a C++ and a Fortran 77 compiler, the GSL library (Debian/Ubuntu:
 # apt install git g++ gfortran make libgsl-dev).
 set -e

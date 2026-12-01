@@ -17,10 +17,9 @@ provides four programs:</p>
 
 <h2>Download</h2>
 <p>This server runs DRIMM 2.7. The source code of DRIMM and of WebDRIMM, with all their
-versions since DRIMM 1.1 (2007), is available on PLMLab and GitHub:</p>
+versions since DRIMM 1.1 (2007), is available on GitHub and PLMLab:</p>
 <ul>
-<li>DRIMM: <a href="https://plmlab.math.cnrs.fr/lmrs/statistique/drimmc">plmlab.math.cnrs.fr/lmrs/statistique/drimmc</a>
-  (mirror: <a href="https://github.com/nicolasv-dev/drimmC">github.com/nicolasv-dev/drimmC</a>);</li>
+<li>DRIMM: <a href="https://github.com/nicolasv-dev/drimmC">github.com/nicolasv-dev/drimmC</a>;</li>
 <li>WebDRIMM: <a href="https://plmlab.math.cnrs.fr/lmrs/statistique/webdrimm">plmlab.math.cnrs.fr/lmrs/statistique/webdrimm</a>
   (mirror: <a href="https://github.com/nicolasv-dev/webdrimm">github.com/nicolasv-dev/webdrimm</a>).</li>
 </ul>

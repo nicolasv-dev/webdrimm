@@ -1,6 +1,6 @@
 # WebDRIMM — a web interface for drifting Markov models
 
-WebDRIMM is a web interface for [DRIMM](https://plmlab.math.cnrs.fr/lmrs/statistique/drimmc),
+WebDRIMM is a web interface for [DRIMM](https://github.com/nicolasv-dev/drimmC),
 a C++ software for **drifting Markov models** (DMM): Markov chains whose transition matrix
 varies (drifts) along the sequence, Π<sub>t/n</sub> = (1 − t/n) Π<sub>0</sub> + (t/n) Π<sub>1</sub>
 for a linear drift, and more generally a polynomial or spline function of t/n. DMM model
@@ -33,7 +33,7 @@ On Debian/Ubuntu: `apt install php-cli git g++ gfortran make libgsl-dev`.
 php -S localhost:8080 -t www  # local use: open http://localhost:8080
 ```
 
-`install_drimm.sh` clones DRIMM (tag `v2.7`) from its public mirror on GitHub; it also takes
+`install_drimm.sh` clones DRIMM (tag `v2.7`) from its repository on GitHub; it also takes
 another repository or a local source directory as argument. With Docker:
 
 ```bash
