@@ -12,3 +12,5 @@ pre.cmd, pre.out { background: #f4f4f4; border: 1px solid #ccc; padding: 0.5em; 
 .error { color: #b00000; }
 table.results { border-collapse: collapse; }
 table.results th, table.results td { border: 1px solid #999; padding: 0.2em 0.6em; text-align: right; }
+a.button { display: inline-block; padding: 0.3em 0.9em; background: #2a5f7f; color: white; border-radius: 3px; text-decoration: none; font-weight: bold; }
+a.button:hover { background: #ff0000; color: white; }

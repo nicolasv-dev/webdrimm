@@ -90,6 +90,25 @@ has '0.00124082' 'p-value of gaattc'
 has 'gaattc.out' 'word probabilities'
 has 'kmer.probalength_3.out' 'k-mer probabilities'
 
+# Archive of all the files of a job; the commands run again in the extracted directory.
+id=$(grep -o 'download_all.php?id=[0-9a-f]*' "$TMP/out.html" | head -1 | cut -d= -f2)
+[ -n "$id" ]; check $? 'link to the archive'
+curl -s -D "$TMP/headers" -o "$TMP/archive" "$URL/download_all.php?id=$id"
+mkdir -p "$TMP/x"
+if grep -qi 'filename="webdrimm_.*\.zip"' "$TMP/headers"; then
+  (cd "$TMP/x" && unzip -q ../archive)
+else
+  tar xzf "$TMP/archive" -C "$TMP/x"
+fi
+X=$TMP/x/webdrimm_$id
+for f in commands.txt stdout.txt gaattc.out kmer.probalength_3.out files/model.config files/sequences.fa DNA.alpha; do
+  [ -f "$X/$f" ]; check $? "archive contains $f"
+done
+(cd "$X" && PATH=$WEBDRIMM_BIN:$PATH sh commands.txt > rerun.txt 2>&1)
+grep -q '0.00124082' "$X/rerun.txt"; check $? 'commands of the archive run again'
+curl -s "$URL/download_all.php?id=0123456789abcdef" > "$TMP/out.html"
+has 'Unknown job' 'archive of an unknown job is refused'
+
 # Malformed requests are rejected before anything is run.
 submit run_analysis.php -F alphabet=DNA -F "config_file=@$FILES/lambda_poly1.config.out" \
   -F pvalue=1 --form-string 'word=a;touch /tmp/webdrimm_pwned' -F occurrences=5 > "$TMP/out.html"

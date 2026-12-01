@@ -35,12 +35,10 @@ foreach ($status as $s) {
 }
 
 /* Output files. */
-$files = array();
-foreach (scandir($dir) as $f) {
-    if ($f[0] === '.' || is_dir("$dir/$f") || $f === 'stdout.txt' || $f === 'stderr.txt') continue;
-    $files[] = $f;
-}
+$files = job_output_files($id);
 $base = WEBDRIMM_OUTPUTS_URL . '/' . $id;
+echo "<p><a class=\"button\" href=\"download_all.php?id=" . h($id) . "\">Download all the files</a> " .
+     "<small>(results, messages, command lines and input files, in one archive)</small></p>\n";
 if ($files) {
     echo "<p>Output files (right-click to save):</p>\n<ul>\n";
     foreach ($files as $f) {

@@ -17,6 +17,9 @@
   by DRIMM; the sizes of the uploaded files are checked.
 * The results page shows the command lines that were run, so that the analysis can be
   reproduced with DRIMM on a computer, and the p-values in a table.
+* "Download all the files": the results, the messages, the command lines and the input
+  files of a job in one archive (.zip, or .tar.gz when the PHP extension zip is missing);
+  the commands can be run again in the extracted directory.
 * Configuration in `www/config.php` (directory of the programs, of the results, time
   limit, lifetime of the results); `install_drimm.sh` builds DRIMM; Dockerfile; end-to-end
   tests (`tests/run_tests.sh`) and continuous integration.

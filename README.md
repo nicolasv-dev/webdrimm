@@ -19,7 +19,7 @@ WebDRIMM lets users who do not use the command line
 * **analyse words**: exact p-value of the number of occurrences of a word, probability of a
   word at each position, probabilities of the k-mers of a sequence.
 
-Each result page shows the DRIMM command lines that were run, so that an analysis prepared
+Each result page offers all the files of the job in one archive and shows the DRIMM command lines that were run, so that an analysis prepared
 on the web can be reproduced, or scaled up, with DRIMM on a computer.
 
 ## Installation
@@ -66,6 +66,7 @@ invalid job identifiers). The tests are run by the continuous integration.
 | `www/model.php`, `www/run_model.php` | Model page: estimation, characteristics, simulation (program `DRIMM`) |
 | `www/analysis.php`, `www/run_analysis.php` | Analysis page (`PVALUEdmm`, `PROBAword`, `PROBAlength`) |
 | `www/results.php` | waiting page and results of a job |
+| `www/download_all.php` | archive of all the files of a job |
 | `www/lib.php`, `www/config.php` | checks of the forms, jobs, configuration |
 | `www/help.php`, `www/download.php` | documentation |
 | `www/files/` | alphabets and example data (phage lambda genome, a model file) |

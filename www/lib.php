@@ -213,6 +213,17 @@ function check_model_file($id, $rel, &$errors) {
     if (count($tokens) < 6) $errors[] = 'Model file: too short.';
 }
 
+/* Output files of a finished job (not the inputs, the messages or the hidden files). */
+function job_output_files($id) {
+    $dir = job_dir($id);
+    $files = array();
+    foreach (scandir($dir) as $f) {
+        if ($f[0] === '.' || is_dir("$dir/$f") || $f === 'stdout.txt' || $f === 'stderr.txt') continue;
+        $files[] = $f;
+    }
+    return $files;
+}
+
 /* Command line (array of arguments) -> shell string with every argument quoted. */
 function shell_line($argv) {
     return implode(' ', array_map('escapeshellarg', $argv));
@@ -243,6 +254,14 @@ function launch_job($id, $commands) {
         $readable .= display_line($argv) . "\n";
     }
     $script .= "rm -f .lock\n";
+    /* Files given by absolute path (alphabets of the server): put in the archive of the job. */
+    $inputs = array();
+    foreach ($commands as $argv) {
+        foreach (array_slice($argv, 1) as $a) {
+            if (strpos($a, '/') === 0 && is_file($a)) $inputs[$a] = true;
+        }
+    }
+    file_put_contents("$dir/.inputs", implode("\n", array_keys($inputs)));
     file_put_contents("$dir/.commands", $readable);
     file_put_contents("$dir/.job.sh", $script);
     touch("$dir/.lock");
