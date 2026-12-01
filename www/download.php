@@ -17,11 +17,10 @@ provides four programs:</p>
 
 <h2>Download</h2>
 <p>This server runs DRIMM 2.7. The source code of DRIMM and of WebDRIMM, with all their
-versions since DRIMM 1.1 (2007), is available on GitHub and PLMLab:</p>
+versions since DRIMM 1.1 (2007), is available on GitHub:</p>
 <ul>
 <li>DRIMM: <a href="https://github.com/nicolasv-dev/drimmC">github.com/nicolasv-dev/drimmC</a>;</li>
-<li>WebDRIMM: <a href="https://plmlab.math.cnrs.fr/lmrs/statistique/webdrimm">plmlab.math.cnrs.fr/lmrs/statistique/webdrimm</a>
-  (mirror: <a href="https://github.com/nicolasv-dev/webdrimm">github.com/nicolasv-dev/webdrimm</a>).</li>
+<li>WebDRIMM: <a href="https://github.com/nicolasv-dev/webdrimm">github.com/nicolasv-dev/webdrimm</a>.</li>
 </ul>
 <p>DRIMM requires C++ and Fortran 77 compilers and the GSL library; it is built with
 <code>./configure &amp;&amp; make</code>. The R package
@@ -38,5 +37,5 @@ versions since DRIMM 1.1 (2007), is available on GitHub and PLMLab:</p>
 (nicolas.vergne&nbsp;at&nbsp;univ-rouen.fr), Laboratoire de Math&eacute;matiques Rapha&euml;l Salem,
 Universit&eacute; de Rouen Normandie.</p>
 <p>Authors of WebDRIMM: see the file
-<a href="https://plmlab.math.cnrs.fr/lmrs/statistique/webdrimm/-/blob/master/AUTHORS">AUTHORS</a>.</p>
+<a href="https://github.com/nicolasv-dev/webdrimm/blob/master/AUTHORS">AUTHORS</a>.</p>
 <?php page_footer(); ?>

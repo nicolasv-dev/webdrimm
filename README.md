@@ -95,6 +95,5 @@ WebDRIMM is free software, distributed under the GNU General Public License, ver
 
 For bugs and suggestions, please open an issue on
 [GitHub](https://github.com/nicolasv-dev/webdrimm/issues) or write to
-nicolas.vergne@univ-rouen.fr with the subject "WebDRIMM feedback". The reference repository
-is on [PLMLab](https://plmlab.math.cnrs.fr/lmrs/statistique/webdrimm); it is mirrored on
-[GitHub](https://github.com/nicolasv-dev/webdrimm).
+nicolas.vergne@univ-rouen.fr with the subject "WebDRIMM feedback". The repository is
+[github.com/nicolasv-dev/webdrimm](https://github.com/nicolasv-dev/webdrimm).
