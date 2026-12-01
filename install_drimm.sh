@@ -14,16 +14,18 @@ DEST=${WEBDRIMM_BIN:-$HERE/bin}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
+# The build is done in a copy of the sources (the tag v2.7 cannot be built
+# out of its source tree).
 if [ -d "$SRC" ]; then
-  SRC=$(cd "$SRC" && pwd)
+  mkdir -p "$WORK/drimm"
+  (cd "$SRC" && tar cf - --exclude=.git .) | (cd "$WORK/drimm" && tar xf -)
 else
-  git clone --quiet --depth 1 --branch "$TAG" "$SRC" "$WORK/drimm"
-  SRC=$WORK/drimm
+  git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$TAG" "$SRC" "$WORK/drimm"
 fi
-mkdir -p "$WORK/build"
-cd "$WORK/build"
-"$SRC/configure" --quiet
-make --quiet -j"$(nproc 2>/dev/null || echo 2)" > /dev/null
+cd "$WORK/drimm"
+[ -f Makefile ] && make --quiet distclean > /dev/null 2>&1 || true
+./configure --quiet
+make --quiet -j"$(nproc 2>/dev/null || echo 2)" > /dev/null 2>&1 || { echo "Build of DRIMM failed" >&2; exit 1; }
 mkdir -p "$DEST"
 for p in DRIMM PVALUEdmm PROBAword PROBAlength; do
   cp "src/$p" "$DEST/$p"
