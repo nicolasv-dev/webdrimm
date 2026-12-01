@@ -80,7 +80,7 @@ drifts and the exact p-values of word counts, which are not available elsewhere.
 
 # Software design
 
-WebDRIMM is written in PHP and runs the four programs of DRIMM 2.7 on the server. It has
+WebDRIMM is written in PHP and runs the four programs of DRIMM 2.8 on the server. It has
 four pages:
 
 * **Model**: estimation of a DMM from one or several sequences (polynomial drifts `-Poly` and
@@ -140,8 +140,8 @@ analysis of the learning of breaststroke swimming by beginners: the successive s
 labelled by eleven behaviours, and the DMM of these sequences showed the behaviours that
 disappear with practice, those that appear and remain, and the exploratory behaviours that
 appear transiently during learning [@Sporns:1993]. Version 2 of WebDRIMM, presented here,
-runs DRIMM 2.7, which adds the softmax drift, corrects the spline estimators and makes the
-p-values of word counts exact for drifting models; it can be installed on any server or
+runs DRIMM 2.8; DRIMM 2.7 added the softmax drift, corrected the spline estimators and made
+the p-values of word counts exact for drifting models; it can be installed on any server or
 computer.
 
 # AI usage disclosure

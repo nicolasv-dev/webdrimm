@@ -39,10 +39,27 @@ function page_header($title, $active = '') {
     echo "</ul>\n<br /><br /><br /><br />\n";
 }
 
+/* Version of the installed DRIMM, read in the help of the program ("DRIMM v2.8"). */
+function drimm_version() {
+    static $v = null;
+    if ($v === null) {
+        $v = '?';
+        $p = WEBDRIMM_BIN . '/DRIMM';
+        if (is_executable($p)) {
+            $out = array();
+            exec(escapeshellarg($p) . ' -h 2>&1', $out);
+            foreach ($out as $line) {
+                if (preg_match('/DRIMM v([0-9][0-9A-Za-z.\-]*)/', $line, $m)) { $v = $m[1]; break; }
+            }
+        }
+    }
+    return $v;
+}
+
 function page_footer() {
     echo "</div>\n"; /* content */
     echo "<div id=\"footer\">WebDRIMM " . WEBDRIMM_VERSION .
-         " &ndash; DRIMM 2.7 &ndash; Universit&eacute; de Rouen Normandie | " .
+         " &ndash; DRIMM " . h(drimm_version()) . " &ndash; Universit&eacute; de Rouen Normandie | " .
          "<a href=\"download.php#license\">License</a> | " .
          "<a href=\"download.php#contact\">Contact</a></div>\n";
     echo "</div></div>\n</body>\n</html>\n";

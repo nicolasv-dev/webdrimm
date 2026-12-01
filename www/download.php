@@ -16,7 +16,7 @@ provides four programs:</p>
 <p>The command-line help of each program is on the <a href="help.php#programs">Help</a> page.</p>
 
 <h2>Download</h2>
-<p>This server runs DRIMM 2.7. The source code of DRIMM and of WebDRIMM, with all their
+<p>This server runs DRIMM <?php echo h(drimm_version()); ?>. The source code of DRIMM and of WebDRIMM, with all their
 versions since DRIMM 1.1 (2007), is available on GitHub:</p>
 <ul>
 <li>DRIMM: <a href="https://github.com/nicolasv-dev/drimmC">github.com/nicolasv-dev/drimmC</a>;</li>

@@ -2,10 +2,12 @@
 
 ## WebDRIMM 2.0 (2026)
 
-* Runs DRIMM 2.7: new drifts **Softmax** (polynomial on the logit scale, maximum
+* Runs DRIMM 2.8 (DRIMM 2.7: new drifts **Softmax** (polynomial on the logit scale, maximum
   likelihood), **SpH** and **Spl** (C1 cubic splines, with their number of allers-retours);
   log-likelihood, AIC and BIC of the estimation sequences; exact p-values of word counts
-  under drifting models.
+  under drifting models; DRIMM 2.8: checked model files, PROBAword and PROBAlength over
+  all the positions). The version of DRIMM shown on the pages is read from the installed
+  programs.
 * Security: every value of the forms is checked on the server and every argument is
   quoted before DRIMM is run; uploaded files are stored under fixed names; the results
   directory cannot execute scripts; job identifiers are random and checked.
@@ -26,7 +28,7 @@
 * Configuration in `www/config.php` (directory of the programs, of the results, time
   limit, lifetime of the results); `install_drimm.sh` builds DRIMM; Dockerfile; end-to-end
   tests (`tests/run_tests.sh`) and continuous integration.
-* Help pages updated for DRIMM 2.7; the help of the programs is produced by the installed
+* Help pages updated for DRIMM 2.7 and 2.8; the help of the programs is produced by the installed
   programs themselves. jQuery is no longer used.
 
 ## WebDRIMM 1 (2018-2022)

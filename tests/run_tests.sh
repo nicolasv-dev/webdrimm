@@ -3,7 +3,7 @@
 # built-in web server (estimation, characteristics, p-value, word and k-mer
 # probabilities, and rejection of malformed requests).
 #
-# Requirements: php-cli, curl, and DRIMM 2.7 installed in bin/ (./install_drimm.sh).
+# Requirements: php-cli, curl, and DRIMM 2.8 installed in bin/ (./install_drimm.sh).
 # Usage: tests/run_tests.sh
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -53,7 +53,8 @@ for p in model.php analysis.php help.php download.php; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p")
   [ "$code" = 200 ]; check $? "GET $p"
 done
-curl -s "$URL/help.php" | grep -q 'DRIMM v2.7'; check $? "help shows DRIMM v2.7"
+curl -s "$URL/help.php" | grep -q 'DRIMM v2.8'; check $? "help shows DRIMM v2.8"
+curl -s "$URL/model.php" | grep -q 'DRIMM 2.8 &ndash;'; check $? "footer shows DRIMM 2.8"
 
 # Linear DMM of order 1 on lambda, as in the JOSS paper of DRIMM.
 submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \

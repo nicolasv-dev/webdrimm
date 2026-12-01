@@ -11,7 +11,7 @@ function webdrimm_env($name, $default) {
     return ($v === false || $v === '') ? $default : $v;
 }
 
-/* Directory containing the DRIMM 2.7 programs DRIMM, PVALUEdmm, PROBAword, PROBAlength. */
+/* Directory containing the DRIMM (2.8 or later) programs DRIMM, PVALUEdmm, PROBAword, PROBAlength. */
 define('WEBDRIMM_BIN', webdrimm_env('WEBDRIMM_BIN', __DIR__ . '/../bin'));
 
 /* Directory where the jobs are stored; it must be writable by the web server

@@ -17,7 +17,7 @@ $url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'htt
        $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 
 echo "<fieldset class=\"allvar box\"><legend>Job " . h($id) . "</legend>\n";
-echo "<p>Commands run on the server (DRIMM 2.7; the same commands can be run on your computer):</p>\n";
+echo "<p>Commands run on the server (DRIMM " . h(drimm_version()) . "; the same commands can be run on your computer):</p>\n";
 echo "<pre class=\"cmd\">" . h(file_get_contents("$dir/.commands")) . "</pre>\n";
 
 if ($running) {
