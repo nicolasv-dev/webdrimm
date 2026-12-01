@@ -7,6 +7,5 @@ test:
     - apt-get update -qq
     - apt-get install -y -qq php-cli curl git g++ gfortran make libgsl-dev > /dev/null
   script:
-    # the job token gives access to drimmc while it is private
-    - ./install_drimm.sh "https://gitlab-ci-token:${CI_JOB_TOKEN}@plmlab.math.cnrs.fr/lmrs/statistique/drimmc.git"
+    - ./install_drimm.sh
     - tests/run_tests.sh

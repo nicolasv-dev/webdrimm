@@ -6,7 +6,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends git g++ gfortran make libgsl-dev \
  && rm -rf /var/lib/apt/lists/* \
  && a2enmod headers
-ARG DRIMM_SRC=https://plmlab.math.cnrs.fr/lmrs/statistique/drimmc.git
+ARG DRIMM_SRC=https://github.com/nicolasv-dev/drimmC.git
 COPY install_drimm.sh /opt/webdrimm/install_drimm.sh
 RUN WEBDRIMM_BIN=/opt/drimm/bin /opt/webdrimm/install_drimm.sh "$DRIMM_SRC"
 ENV WEBDRIMM_BIN=/opt/drimm/bin

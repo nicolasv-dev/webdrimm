@@ -33,8 +33,8 @@ On Debian/Ubuntu: `apt install php-cli git g++ gfortran make libgsl-dev`.
 php -S localhost:8080 -t www  # local use: open http://localhost:8080
 ```
 
-`install_drimm.sh` takes the DRIMM repository (tag `v2.7`) or a local source directory as
-argument. With Docker:
+`install_drimm.sh` clones DRIMM (tag `v2.7`) from its public mirror on GitHub; it also takes
+another repository or a local source directory as argument. With Docker:
 
 ```bash
 docker build -t webdrimm .
