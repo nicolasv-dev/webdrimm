@@ -1,10 +1,12 @@
 WebDRIMM
 
 Authors
-  John Komar (Université de Rouen Normandie, CETAPS)
   Arnaud Lefebvre (Université de Rouen Normandie, LITIS)
-  Hélène Mayeur (Sorbonne Université, UMR 7232 BIOM)
   Nicolas Vergne (Université de Rouen Normandie, LMRS, UMR CNRS 6085) - maintainer
+
+Acknowledgements
+  John Komar (Université de Rouen Normandie, CETAPS)
+  Hélène Mayeur (Sorbonne Université, UMR 7232 BIOM)
 
 DRIMM, the software run by WebDRIMM, is developed by Nicolas Vergne:
 https://plmlab.math.cnrs.fr/lmrs/statistique/drimmc

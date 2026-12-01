@@ -9,28 +9,20 @@ tags:
   - DNA sequences
   - word statistics
 authors:
-  - name: John Komar
-    affiliation: 1
   - name: Arnaud Lefebvre
-    affiliation: 2
-  - name: Hélène Mayeur
-    affiliation: 3
+    affiliation: 1
   - name: Nicolas Vergne
     orcid: 0000-0001-5757-074X
     corresponding: true
-    affiliation: 4
+    affiliation: 2
 affiliations:
- - name: CETAPS UR 3832, University of Rouen Normandy, France
-   index: 1
  - name: LITIS UR 4108, University of Rouen Normandy, France
-   index: 2
- - name: Integrative Biology of Marine Organisms (BIOM), UMR 7232, Sorbonne University, Banyuls-sur-Mer, France
-   index: 3
+   index: 1
  - name: Laboratory of Mathematics Raphaël Salem (LMRS), UMR CNRS 6085, University of Rouen Normandy, France
-   index: 4
+   index: 2
 date: 1 December 2026
 year: 2026
-citation_author: Komar et al.
+citation_author: Lefebvre and Vergne
 journal: JOSS
 bibliography: paper.bib
 output: rticles::joss_article
@@ -164,7 +156,9 @@ checked against those of DRIMM run on the command line.
 
 # Acknowledgements
 
-The authors thank Vlad Stefan Barbu for the reliability measures, and Geoffray Brelurut,
+The authors thank John Komar (CETAPS, University of Rouen Normandy) and Hélène Mayeur
+(BIOM, Sorbonne University) for their contributions to WebDRIMM and to its applications,
+Vlad Stefan Barbu for the reliability measures, and Geoffray Brelurut,
 Annthomy Gilles and Victor Mataigne for their contributions to the first version of WebDRIMM
 and to drimmR. This work was supported by the RIN projects ASTERICS and Eye-Tracking (Normandy
 Region) and by the ANR projects SMILES, NePTUNE and DataLab (co-financed by the European Union
