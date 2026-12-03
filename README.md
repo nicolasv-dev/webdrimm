@@ -32,11 +32,11 @@ use), and the requirements of DRIMM (git, C++ and Fortran 77 compilers, the GSL 
 On Debian/Ubuntu: `apt install php-cli git g++ gfortran make libgsl-dev`.
 
 ```bash
-./install_drimm.sh            # builds DRIMM 2.8 into bin/
+./install_drimm.sh            # builds DRIMM 2.8.1 into bin/
 php -S localhost:8080 -t www  # local use: open http://localhost:8080
 ```
 
-`install_drimm.sh` clones DRIMM (tag `v2.8`) from its repository on GitHub; it also takes
+`install_drimm.sh` clones DRIMM (tag `v2.8.1`) from its repository on GitHub; it also takes
 another repository or a local source directory as argument. With Docker:
 
 ```bash
@@ -80,7 +80,7 @@ invalid job identifiers). The tests are run by the continuous integration.
 ## History
 
 WebDRIMM 1 (2018–2022) ran DRIMM 2.1 to 2.5 on the server of the University of Rouen
-Normandy. WebDRIMM 2 runs DRIMM 2.8; see [`NEWS.md`](NEWS.md).
+Normandy. WebDRIMM 2 runs DRIMM 2.8.1; see [`NEWS.md`](NEWS.md).
 
 ## References
 

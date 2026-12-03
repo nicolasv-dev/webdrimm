@@ -39,7 +39,7 @@ function page_header($title, $active = '') {
     echo "</ul>\n<br /><br /><br /><br />\n";
 }
 
-/* Version of the installed DRIMM, read in the help of the program ("DRIMM v2.8"). */
+/* Version of the installed DRIMM, read in the help of the program ("DRIMM v2.8.1"). */
 function drimm_version() {
     static $v = null;
     if ($v === null) {

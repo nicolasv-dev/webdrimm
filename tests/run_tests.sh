@@ -3,7 +3,7 @@
 # built-in web server (estimation, characteristics, p-value, word and k-mer
 # probabilities, and rejection of malformed requests).
 #
-# Requirements: php-cli, curl, and DRIMM 2.8 installed in bin/ (./install_drimm.sh).
+# Requirements: php-cli, curl, and DRIMM 2.8.1 installed in bin/ (./install_drimm.sh).
 # Usage: tests/run_tests.sh
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -53,8 +53,8 @@ for p in model.php analysis.php help.php download.php; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p")
   [ "$code" = 200 ]; check $? "GET $p"
 done
-curl -s "$URL/help.php" | grep -q 'DRIMM v2.8'; check $? "help shows DRIMM v2.8"
-curl -s "$URL/model.php" | grep -q 'DRIMM 2.8 &ndash;'; check $? "footer shows DRIMM 2.8"
+curl -s "$URL/help.php" | grep -q 'DRIMM v2.8.1'; check $? "help shows DRIMM v2.8.1"
+curl -s "$URL/model.php" | grep -q 'DRIMM 2.8.1 &ndash;'; check $? "footer shows DRIMM 2.8.1"
 
 # Linear DMM of order 1 on lambda, as in the JOSS paper of DRIMM.
 submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \
@@ -66,6 +66,10 @@ has 'drimm.config_0.out' 'Poly: model file'
 has 'drimm.simulation_0.out' 'Poly: simulation'
 has 'drimm.trace_R_0_2_0_100.out' 'Poly: reliability'
 has 'DRIMM -Poly -s files/sequences.fa -deg 1 -order 1' 'Poly: command shown'
+# Model size n = L - 1 given in the form: same model as by default (DRIMM 2.8.1).
+submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \
+  -F size=48501 -F L=1 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
+has 'L =-66482.5902' 'Poly with model size L - 1: same log-likelihood'
 
 for m in PolyM Softmax; do
   submit run_model.php -F alphabet=DNA -F method=$m -F model_type=s -F order=1 -F degree=2 \

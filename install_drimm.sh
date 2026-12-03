@@ -1,15 +1,15 @@
 #!/bin/sh
-# Builds the four programs of DRIMM 2.8 (DRIMM, PVALUEdmm, PROBAword, PROBAlength)
+# Builds the four programs of DRIMM 2.8.1 (DRIMM, PVALUEdmm, PROBAword, PROBAlength)
 # and copies them into the directory bin/ of WebDRIMM (or into $WEBDRIMM_BIN).
 #
 # Usage: ./install_drimm.sh [DRIMM source directory | git URL]
-# Default: the repository of DRIMM on GitHub, tag v2.8
+# Default: the repository of DRIMM on GitHub, tag v2.8.1
 # Requirements: git, a C++ and a Fortran 77 compiler, the GSL library (Debian/Ubuntu:
 # apt install git g++ gfortran make libgsl-dev). Other systems: see INSTALL.md;
 # on FreeBSD, use GNU make: MAKE=gmake ./install_drimm.sh
 set -e
 SRC=${1:-https://github.com/nicolasv-dev/drimmC.git}
-TAG=${DRIMM_TAG:-v2.8}
+TAG=${DRIMM_TAG:-v2.8.1}
 HERE=$(cd "$(dirname "$0")" && pwd)
 DEST=${WEBDRIMM_BIN:-$HERE/bin}
 WORK=$(mktemp -d)

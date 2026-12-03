@@ -4,7 +4,7 @@ WebDRIMM is a set of PHP pages that run the four programs of
 [DRIMM](https://github.com/nicolasv-dev/drimmC) (`DRIMM`, `PVALUEdmm`, `PROBAword`,
 `PROBAlength`) on the server. An installation has three parts:
 
-1. build DRIMM 2.8 (C++ and Fortran, with the GSL library);
+1. build DRIMM 2.8.1 (C++ and Fortran, with the GSL library);
 2. publish the directory `www/` with a web server running PHP;
 3. let the web server write the results in `www/outputs/`.
 
@@ -59,7 +59,7 @@ docker build -t webdrimm .
 docker run -d --name webdrimm -p 8080:80 --restart unless-stopped webdrimm
 ```
 
-WebDRIMM is then at `http://<server>:8080`. The image contains Apache, PHP and DRIMM 2.8;
+WebDRIMM is then at `http://<server>:8080`. The image contains Apache, PHP and DRIMM 2.8.1;
 nothing else is needed. The results are kept inside the container (they are lost when
 the container is recreated); to keep them, add
 `-v /srv/webdrimm-outputs:/var/www/html/outputs` and make that directory writable by the
@@ -79,15 +79,15 @@ works.
    sudo git clone https://github.com/nicolasv-dev/webdrimm.git /var/www/webdrimm
    ```
 
-3. **Build DRIMM 2.8** into `/var/www/webdrimm/bin`:
+3. **Build DRIMM 2.8.1** into `/var/www/webdrimm/bin`:
 
    ```bash
    cd /var/www/webdrimm
    sudo ./install_drimm.sh
    ```
 
-   The script clones the tag `v2.8` of DRIMM from GitHub, builds it in a temporary
-   directory and copies the four programs into `bin/`. It prints `DRIMM v2.8` when it
+   The script clones the tag `v2.8.1` of DRIMM from GitHub, builds it in a temporary
+   directory and copies the four programs into `bin/`. It prints `DRIMM v2.8.1` when it
    succeeds, and the last lines of the build log otherwise. It also accepts a local copy
    of the sources (`./install_drimm.sh /path/to/drimmC`); `DRIMM_TAG=...` selects another
    version and `MAKE=gmake` another make program.
@@ -304,7 +304,7 @@ layout (DRIMM built in `bin/` by `install_drimm.sh`), nothing needs to be change
 
   then open `http://localhost:8080`.
 
-* **On the server**: open the site; the Help page must show the help of `DRIMM v2.8`
+* **On the server**: open the site; the Help page must show the help of `DRIMM v2.8.1`
   (otherwise `WEBDRIMM_BIN` is wrong). On the Model page, upload the example file
   `www/files/lambda.fa` (DNA, Poly, order 1, degree 1, log-likelihood checked): the result
   page must give `L =-66482.5902`. On the Analysis page, the model file `drimm.config_0.out`
@@ -339,7 +339,7 @@ layout (DRIMM built in `bin/` by `install_drimm.sh`), nothing needs to be change
 * **Another version of DRIMM**:
 
   ```bash
-  sudo DRIMM_TAG=v2.8 ./install_drimm.sh
+  sudo DRIMM_TAG=v2.8.1 ./install_drimm.sh
   ```
 
-  (replace `v2.8` by the tag of the version), then run the tests.
+  (replace `v2.8.1` by the tag of the version), then run the tests.

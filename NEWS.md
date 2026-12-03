@@ -2,11 +2,12 @@
 
 ## WebDRIMM 2.0 (2026)
 
-* Runs DRIMM 2.8 (DRIMM 2.7: new drifts **Softmax** (polynomial on the logit scale, maximum
+* Runs DRIMM 2.8.1 (DRIMM 2.7: new drifts **Softmax** (polynomial on the logit scale, maximum
   likelihood), **SpH** and **Spl** (C1 cubic splines, with their number of allers-retours);
   log-likelihood, AIC and BIC of the estimation sequences; exact p-values of word counts
   under drifting models; DRIMM 2.8: checked model files, PROBAword and PROBAlength over
-  all the positions). The version of DRIMM shown on the pages is read from the installed
+  all the positions; DRIMM 2.8.1: model size n for a sequence X_0 .. X_n, also when it is
+  given in the form). The version of DRIMM shown on the pages is read from the installed
   programs.
 * Security: every value of the forms is checked on the server and every argument is
   quoted before DRIMM is run; uploaded files are stored under fixed names; the results

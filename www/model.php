@@ -45,7 +45,7 @@ DRIMM. To compute word statistics with an existing model, use the <a href="analy
   <span id="deg_field"><label>Degree</label> <input type="text" size="2" id="degree" name="degree" value="1" /></span><br />
   <span id="seg_field" class="hidden"><label>Number of segments</label> <input type="text" size="2" id="segments" name="segments" value="2" /></span>
   <span id="nar_field" class="hidden"><label>Number of allers-retours</label> <input type="text" size="2" id="nar" name="nar" value="10" /></span><br />
-  <span id="size_field"><label>Model size (optional)</label> <input type="text" size="10" id="size" name="size" value="" /></span><br />
+  <span id="size_field"><label title="n for a sequence X_0 .. X_n of n+1 letters">Model size n (optional; default: sequence length &minus; 1)</label> <input type="text" size="10" id="size" name="size" value="" /></span><br />
   <input type="checkbox" name="L" value="1" id="L" /> log-likelihood,
   <input type="checkbox" name="AIC" value="1" id="AIC" /> AIC,
   <input type="checkbox" name="BIC" value="1" id="BIC" /> BIC on the estimation sequences
