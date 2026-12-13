@@ -3,7 +3,7 @@
 # built-in web server (estimation, characteristics, p-value, word and k-mer
 # probabilities, and rejection of malformed requests).
 #
-# Requirements: php-cli, curl, and DRIMM 2.8.4 installed in bin/ (./install_drimm.sh).
+# Requirements: php-cli, curl, and DRIMM 2.8.5 installed in bin/ (./install_drimm.sh).
 # Usage: tests/run_tests.sh
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -53,8 +53,8 @@ for p in model.php analysis.php help.php download.php; do
   code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p")
   [ "$code" = 200 ]; check $? "GET $p"
 done
-curl -s "$URL/help.php" | grep -q 'DRIMM v2.8.4'; check $? "help shows DRIMM v2.8.4"
-curl -s "$URL/model.php" | grep -q 'DRIMM 2.8.4 &ndash;'; check $? "footer shows DRIMM 2.8.4"
+curl -s "$URL/help.php" | grep -q 'DRIMM v2.8.5'; check $? "help shows DRIMM v2.8.5"
+curl -s "$URL/model.php" | grep -q 'DRIMM 2.8.5 &ndash;'; check $? "footer shows DRIMM 2.8.5"
 
 # Linear DMM of order 1 on lambda, as in the JOSS paper of DRIMM.
 submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \
@@ -70,9 +70,9 @@ has 'DRIMM -Poly -s files/sequences.fa -deg 1 -order 1' 'Poly: command shown'
 submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=s -F order=1 -F degree=1 \
   -F size=48501 -F L=1 -F "sequence_file=@$FILES/lambda.fa" > "$TMP/out.html"
 has 'L =-66482.5902' 'Poly with model size L - 1: same log-likelihood'
-# Two sequences of different lengths (letters 1-3000 and 3001-4500 of lambda), DRIMM 2.8.4:
+# Two sequences of different lengths (letters 1-3000 and 3001-4500 of lambda), DRIMM 2.8.5:
 # mean of the models (relative positions t/m) and one model for all the sequences
-# (absolute positions t/n, n = 2999); same log-likelihoods as fit_dmm() of drimmR.
+# (absolute positions t/n, n = 2999); log-likelihoods computed independently.
 grep -v '^>' "$FILES/lambda.fa" | tr -d ' \n\r' > "$TMP/lam.txt"
 { echo ">first"; cut -c1-3000 "$TMP/lam.txt"; echo ">second"; cut -c3001-4500 "$TMP/lam.txt"; } > "$TMP/two.fa"
 submit run_model.php -F alphabet=DNA -F method=Poly -F model_type=sm -F order=1 -F degree=2 \

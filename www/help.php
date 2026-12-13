@@ -55,9 +55,8 @@ the reliability measures).</p>
   length: its transitions are at the positions <i>t</i>/<i>m</i>. For one model for all the
   sequences, they are the beginnings of trajectories of the same length <i>n</i>, the length
   of the longest sequence &minus; 1: the transitions are at the positions <i>t</i>/<i>n</i>
-  (the shorter sequences are truncated). These are the defaults of <code>fit_dmm()</code> in
-  the R package drimmR (<code>fit.method = "mean"</code> and <code>"sum"</code>). The
-  log-likelihood, AIC and BIC of each estimation sequence use the same positions.</li>
+  (the shorter sequences are truncated). The log-likelihood, AIC and BIC of each estimation
+  sequence use the same positions.</li>
 <li><b>Order</b> <i>k</i> of the Markov chain and <b>degree</b> <i>d</i> of the drift.</li>
 <li><b>Model size</b> (optional, not for splines): length <i>n</i> of the drift, the same for
   all the sequences (positions <i>t</i>/<i>n</i>), when the

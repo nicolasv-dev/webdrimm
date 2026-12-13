@@ -23,8 +23,7 @@ versions since DRIMM 1.1 (2007), is available on GitHub:</p>
 <li>WebDRIMM: <a href="https://github.com/nicolasv-dev/webdrimm">github.com/nicolasv-dev/webdrimm</a>.</li>
 </ul>
 <p>DRIMM requires C++ and Fortran 77 compilers and the GSL library; it is built with
-<code>./configure &amp;&amp; make</code>. The R package
-<a href="https://CRAN.R-project.org/package=drimmR">drimmR</a> also estimates polynomial DMMs.</p>
+<code>./configure &amp;&amp; make</code>.</p>
 
 <h2 id="license">License</h2>
 <p>DRIMM and WebDRIMM are free software, distributed under the
