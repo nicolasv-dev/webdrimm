@@ -1,4 +1,4 @@
-# WebDRIMM with DRIMM 2.8.3, served by Apache + PHP.
+# WebDRIMM with DRIMM 2.8.4, served by Apache + PHP.
 #   docker build -t webdrimm .
 #   docker run -p 8080:80 webdrimm      then open http://localhost:8080
 FROM php:8.3-apache

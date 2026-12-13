@@ -49,10 +49,18 @@ the reliability measures).</p>
 <li><b>Sequence file</b>: FASTA or multi-FASTA format.
 <pre class="out"><?php echo h(file_get_contents(__DIR__ . '/files/sequences.fa')); ?></pre>
   With several sequences, DRIMM computes one model per sequence, the mean of the models of
-  the sequences (sequences of the same length), or one model for all the sequences (counts
-  over all the sequences).</li>
+  the sequences, or one model for all the sequences (counts over all the sequences). The
+  sequences may have different lengths. For the mean of the models, each sequence
+  <i>X</i><sub>0</sub> &hellip; <i>X<sub>m</sub></i> is a complete trajectory of its own
+  length: its transitions are at the positions <i>t</i>/<i>m</i>. For one model for all the
+  sequences, they are the beginnings of trajectories of the same length <i>n</i>, the length
+  of the longest sequence &minus; 1: the transitions are at the positions <i>t</i>/<i>n</i>
+  (the shorter sequences are truncated). These are the defaults of <code>fit_dmm()</code> in
+  the R package drimmR (<code>fit.method = "mean"</code> and <code>"sum"</code>). The
+  log-likelihood, AIC and BIC of each estimation sequence use the same positions.</li>
 <li><b>Order</b> <i>k</i> of the Markov chain and <b>degree</b> <i>d</i> of the drift.</li>
-<li><b>Model size</b> (optional, not for splines): length <i>n</i> of the drift, when the
+<li><b>Model size</b> (optional, not for splines): length <i>n</i> of the drift, the same for
+  all the sequences (positions <i>t</i>/<i>n</i>), when the
   sequence is only a part of a longer trajectory [3].</li>
 <li><b>Log-likelihood, AIC, BIC</b> of the estimation sequences, to choose the order, the
   degree or the kind of drift.</li>
